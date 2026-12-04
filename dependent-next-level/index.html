@@ -60,11 +60,11 @@
     background: var(--brand); color: #fff; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none;
   }
   .btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
-  .btn.ghost { background: transparent; color: var(--brand); }
-  .btn.ghost:hover { color: #fff; }
+  .btn.ghost { background: #fff; color: var(--brand); }
+  .btn.ghost:hover { background: #fff3f5; color: var(--brand); border-color: var(--brand); }
   .btn.block { width: 100%; }
   .btn:disabled { opacity: .4; cursor: default; }
-  .btn.ghost:disabled:hover { background: transparent; color: var(--brand); border-color: var(--brand); }
+  .btn.ghost:disabled:hover { background: #fff; color: var(--brand); border-color: var(--brand); }
   .stack { display: grid; gap: 10px; }
   .back { background: none; border: 0; font: inherit; font-size: 15px; color: var(--brand); font-weight: 700; cursor: pointer; padding: 6px 0; }
   .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
