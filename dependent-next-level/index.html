@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dependent prepositions – Next level</title>
+<meta name="description" content="Next level: 47 vět, ve kterých vybíráte správnou předložku ke slovesu nebo přídavnému jménu (spend on, afraid of, married to…). Zdarma, v telefonu i v počítači.">
+<!-- Náhled odkazu (Instagram, Facebook, WhatsApp, Messenger) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Angličtina s Katkou">
+<meta property="og:title" content="Dependent prepositions – Next level">
+<meta property="og:description" content="Spend for, spend on, nebo spend at? 47 vět s vysvětlením. Zdarma, v telefonu.">
+<meta property="og:url" content="https://anglictinaskatkou.github.io/dependent-next-level/">
+<meta property="og:image" content="https://anglictinaskatkou.github.io/dependent-next-level/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dependent prepositions – Next level, cvičení Angličtiny s Katkou">
+<meta property="og:locale" content="cs_CZ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Barvy a písmo podle webu anglictinaskatkou.cz */
+  :root {
+    --bg: #ffebeb;
+    --card: #ffffff;
+    --fg: #111111;
+    --muted: #6f6f6f;
+    --brand: #c42040;
+    --brand-dark: #9e1832;
+    --brand-soft: #ffe3e8;
+    --line: #f2d3d8;
+    --ok: #2e8b57;
+    --ok-bg: #e4f4ea;
+    --bad: #d2641a;
+    --bad-bg: #fdeedd;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--fg);
+    background: linear-gradient(180deg, var(--bg) 0, #fff 480px) no-repeat, #fff;
+    font: 17px/1.55 "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1, h2 { font-weight: 800; color: var(--fg); line-height: 1.2; margin: 0 0 12px; }
+  h1 { font-size: 30px; color: var(--brand); }
+  h2 { font-size: 22px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+  .brand { font-size: 19px; font-weight: 700; color: var(--fg); margin-bottom: 18px; }
+  .rule { width: 64px; height: 4px; border-radius: 4px; background: var(--brand); margin: 0 0 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 18px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(196, 32, 64, .07); }
+  .hidden { display: none !important; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 50px; padding: 12px 20px; border-radius: 999px; border: 2px solid var(--brand);
+    background: var(--brand); color: #fff; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none;
+  }
+  .btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+  .btn.ghost { background: transparent; color: var(--brand); }
+  .btn.block { width: 100%; }
+  .stack { display: grid; gap: 10px; }
+
+  /* Úvod */
+  .parts { list-style: none; padding: 0; margin: 14px 0 18px; display: grid; gap: 8px; }
+  .parts li { display: flex; gap: 12px; align-items: center; }
+  .parts .num { width: 30px; height: 30px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; display: grid; place-items: center; flex: none; font-size: 15px; }
+
+  /* Otázka */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .chip { background: var(--brand-soft); color: var(--brand-dark); border-radius: 999px; padding: 3px 10px; font-weight: 700; font-size: 13px; }
+  .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--brand); transition: width .25s; }
+  .sentence { font-size: 22px; line-height: 1.45; margin: 6px 0 20px; }
+  .gap { display: inline-block; min-width: 64px; border-bottom: 2px solid var(--brand); text-align: center; font-weight: 700; padding: 0 4px; }
+  .gap.ok { color: var(--ok); border-color: var(--ok); }
+  .gap.bad { color: var(--bad); border-color: var(--bad); }
+  .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .choices.four { grid-template-columns: repeat(2, 1fr); }
+  .choice { text-transform: lowercase; }
+  .choice {
+    min-height: 56px; border-radius: 12px; border: 2px solid var(--line); background: #fff;
+    font: inherit; font-size: 19px; font-weight: 700; color: var(--fg); cursor: pointer;
+  }
+  .choice small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+  .choice:hover:not(:disabled) { border-color: var(--brand); }
+  .choice:disabled { cursor: default; }
+  .choice.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+  .choice.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+  .feedback { border-radius: 12px; padding: 14px 16px; margin-top: 16px; font-size: 16px; }
+  .feedback.ok { background: var(--ok-bg); }
+  .feedback.bad { background: var(--bad-bg); }
+  .feedback strong { display: block; margin-bottom: 4px; }
+  .feedback .cz { color: var(--muted); font-style: italic; margin: 6px 0 0; }
+  #next { margin-top: 16px; }
+  /* Oprava chyby: předložka, která ve větě je (může být špatně) */
+  .hint { font-size: 15px; color: var(--brand-dark); font-weight: 700; margin: 0 0 4px; }
+  .gap.shown { border-bottom-style: dashed; color: var(--brand-dark); background: var(--brand-soft); border-radius: 6px 6px 0 0; }
+
+  /* Výsledek */
+  .score { font-weight: 800; font-size: 56px; color: var(--brand); line-height: 1; margin: 4px 0 6px; }
+  .rows { display: grid; gap: 10px; margin: 16px 0 6px; }
+  .row-top { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .row .bar { margin-bottom: 0; height: 8px; }
+  .advice { margin: 0; padding-left: 20px; }
+  .advice li { margin-bottom: 8px; }
+  details { border-top: 1px solid var(--line); padding: 12px 0 0; margin-top: 4px; }
+  summary { cursor: pointer; font-weight: 700; color: var(--brand); }
+  .review { list-style: none; padding: 0; margin: 12px 0 0; font-size: 15px; }
+  .review li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .review .mark { font-weight: 700; margin-right: 6px; }
+  .review .mark.ok { color: var(--ok); }
+  .review .mark.bad { color: var(--bad); }
+  .review b { color: var(--brand-dark); }
+  .cta { background: var(--brand); color: #fff; border: 0; }
+  .cta h2 { color: #fff; }
+  .cta .btn { background: #fff; color: var(--brand-dark); border-color: #fff; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; line-height: 1.6; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">Angličtina s Katkou</div>
+
+  <!-- ÚVOD -->
+  <section id="intro">
+    <h1>Dependent prepositions · Next level</h1>
+    <div class="rule"></div>
+    <p>Pokračování sady <b>Dependent prepositions</b>. Tady už nejde o překlad, ale o to, <b>kterou předložku</b> ke slovu použít. Spend <i>for</i>, nebo spend <i>on</i>?</p>
+    <div class="card">
+      <p><b>Jak to funguje:</b> nad každou větou je český význam. Ze čtyř předložek vyberte tu správnou. Hned uvidíte, jestli máte pravdu, a proč.</p>
+      <ul class="parts">
+        <li><span class="num">1</span><span><b>Slovesa</b> – spend on, wait for, depend on…</span></li>
+        <li><span class="num">2</span><span><b>Přídavná jména</b> – good at, afraid of, married to…</span></li>
+        <li><span class="num">3</span><span><b>Dvojice a chytáky</b> – arrive in × at, work as × in, talk to × about…</span></li>
+      </ul>
+      <p class="muted">47 vět · asi 12 minut · na konci uvidíte, která spojení si zopakovat</p>
+      <button class="btn block" id="start" type="button">Začít cvičení</button>
+    </div>
+  </section>
+
+<!-- OTÁZKA -->
+  <section id="quiz" class="hidden">
+    <div class="top"><span class="chip" id="part-label"></span><span id="counter"></span></div>
+    <div class="bar"><span id="progress"></span></div>
+    <div class="card">
+      <p class="hint" id="hint"></p>
+      <p class="sentence" id="sentence"></p>
+      <div class="choices" id="choices"></div>
+      <div class="feedback hidden" id="feedback"></div>
+      <button class="btn block hidden" id="next" type="button">Další věta</button>
+    </div>
+  </section>
+
+  <!-- VÝSLEDEK -->
+  <section id="result" class="hidden">
+    <h1 id="result-title"></h1>
+    <div class="rule"></div>
+    <div class="card">
+      <div class="score" id="score"></div>
+      <p class="muted" id="score-text"></p>
+      <div class="rows" id="rows"></div>
+    </div>
+    <div class="card" id="advice-card">
+      <h2>Co si zopakovat</h2>
+      <ul class="advice" id="advice"></ul>
+    </div>
+    <div class="stack">
+      <button class="btn block" id="retry-wrong" type="button">Zkusit znovu jen chyby</button>
+      <button class="btn ghost block" id="restart" type="button">Začít celé znovu</button>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <details>
+        <summary>Zobrazit všechny věty s řešením</summary>
+        <ul class="review" id="review"></ul>
+      </details>
+    </div>
+    <div class="card cta">
+      <p style="margin:0 0 14px"><a href="https://anglictinaskatkou.github.io/dependent-prepositions/" style="color:#fff;font-weight:700">← Procvičit slovíčka Dependent prepositions</a></p>
+      <h2>Chcete předložky procvičit naživo?</h2>      <p>Na online lekci s Katkou je použijete v rozhovoru, ne jen ve cvičení.</p>
+      <a class="btn block" href="https://anglictinaskatkou.cz/online-kurzy/" target="_blank" rel="noopener">Online kurzy angličtiny</a>
+    </div>
+  </section>
+
+  <footer>
+    © Angličtina s Katkou · <a href="https://anglictinaskatkou.cz/" target="_blank" rel="noopener">anglictinaskatkou.cz</a><br>
+    Cvičení navíc k e-booku Dependent prepositions.
+  </footer>
+</main>
+
+<script>
+  const PARTS = ['Slovesa', 'Přídavná jména', 'Dvojice a chytáky'];
+
+  // k = český význam, s = věta, a = správná předložka, o = tři špatné možnosti,
+  // ph = spojení k zapamatování, cz = překlad věty, why = vysvětlení
+  const QUESTIONS = [
+    // 1 – SLOVESA
+    { p: 0, k: 'utratit za (něco)', s: 'I spent too much money ___ clothes last month.', a: 'on', o: ['for', 'at', 'in'], ph: 'spend (money) on', cz: 'Minulý měsíc jsem utratil/a moc peněz za oblečení.', why: 'Spend money ON something. Česky „za“, proto láká for.' },
+    { p: 0, k: 'záležet na', s: 'It depends ___ the weather.', a: 'on', o: ['of', 'from', 'at'], ph: 'depend on', cz: 'Záleží na počasí.', why: 'Depend ON. Pozor na from podle českého „záviset od“.' },
+    { p: 0, k: 'čekat na', s: 'We waited ___ the bus for twenty minutes.', a: 'for', o: ['on', 'at', 'to'], ph: 'wait for', cz: 'Na autobus jsme čekali dvacet minut.', why: 'Wait FOR somebody / something. České „na“ svádí k on.' },
+    { p: 0, k: 'požádat o', s: 'Can I ask ___ the bill, please?', a: 'for', o: ['about', 'on', 'after'], ph: 'ask for', cz: 'Můžu požádat o účet?', why: 'Ask FOR = požádat o něco. Ask ABOUT = zeptat se na něco.' },
+    { p: 0, k: 'souhlasit s (někým)', s: 'I completely agree ___ you.', a: 'with', o: ['to', 'at', 'for'], ph: 'agree with', cz: 'Úplně s tebou souhlasím.', why: 'Agree WITH somebody. (Agree ON something = dohodnout se na něčem.)' },
+    { p: 0, k: 'dělat si starosti s', s: 'Don’t worry ___ the exam, you’ll be fine.', a: 'about', o: ['of', 'on', 'with'], ph: 'worry about', cz: 'Nedělej si starosti se zkouškou, dopadne to dobře.', why: 'Worry ABOUT something.' },
+    { p: 0, k: 'poslouchat', s: 'I love listening ___ podcasts on the way to work.', a: 'to', o: ['on', 'at', 'for'], ph: 'listen to', cz: 'Cestou do práce rád/a poslouchám podcasty.', why: 'Listen TO something. Česky bez předložky, anglicky je TO povinné.' },
+    { p: 0, k: 'zaplatit za', s: 'Who’s going to pay ___ the drinks?', a: 'for', o: ['on', 'at', 'to'], ph: 'pay for', cz: 'Kdo zaplatí za pití?', why: 'Pay FOR something. Ale spend money ON something.' },
+    { p: 0, k: 'patřit (někomu)', s: 'This umbrella belongs ___ my sister.', a: 'to', o: ['at', 'for', 'with'], ph: 'belong to', cz: 'Tenhle deštník patří mé sestře.', why: 'Belong TO somebody.' },
+    { p: 0, k: 'půjčit si od', s: 'Can I borrow a pen ___ you?', a: 'from', o: ['of', 'at', 'by'], ph: 'borrow from', cz: 'Můžu si od tebe půjčit propisku?', why: 'Borrow FROM somebody = půjčit si. Lend TO somebody = půjčit někomu.' },
+    { p: 0, k: 'věřit v', s: 'Do you believe ___ ghosts?', a: 'in', o: ['on', 'at', 'to'], ph: 'believe in', cz: 'Věříš na duchy?', why: 'Believe IN something = věřit v (na) něco.' },
+    { p: 0, k: 'smát se (někomu, něčemu)', s: 'Everybody laughed ___ his joke.', a: 'at', o: ['on', 'for', 'to'], ph: 'laugh at', cz: 'Všichni se jeho vtipu smáli.', why: 'Laugh AT somebody / something.' },
+    { p: 0, k: 'ucházet se o', s: 'She applied ___ a job in London.', a: 'for', o: ['on', 'at', 'about'], ph: 'apply for', cz: 'Ucházela se o práci v Londýně.', why: 'Apply FOR a job, a visa, a loan.' },
+    { p: 0, k: 'připomínat (někoho)', s: 'You remind me ___ my brother.', a: 'of', o: ['on', 'to', 'at'], ph: 'remind of', cz: 'Připomínáš mi mého bratra.', why: 'Remind somebody OF somebody = připomínat podobou.' },
+    { p: 0, k: 'snít o', s: 'I often dream ___ living by the sea.', a: 'about', o: ['on', 'for', 'at'], ph: 'dream about', cz: 'Často sním o tom, že bydlím u moře.', why: 'Dream ABOUT (nebo OF) something.' },
+    { p: 0, k: 'pozvat na', s: 'They invited us ___ their wedding.', a: 'to', o: ['on', 'at', 'in'], ph: 'invite to', cz: 'Pozvali nás na svatbu.', why: 'Invite somebody TO an event. České „na“ svádí k on.' },
+    { p: 0, k: 'vybrat si mezi', s: 'It’s hard to choose ___ these two hotels.', a: 'between', o: ['of', 'at', 'on'], ph: 'choose between', cz: 'Je těžké vybrat si mezi těmito dvěma hotely.', why: 'Choose BETWEEN two things.' },
+
+    // 2 – PŘÍDAVNÁ JMÉNA
+    { p: 1, k: 'dobrý v (něčem)', s: 'My son is really good ___ maths.', a: 'at', o: ['in', 'on', 'with'], ph: 'good at', cz: 'Můj syn je opravdu dobrý v matematice.', why: 'Good AT something. Česky „v“, proto láká in.' },
+    { p: 1, k: 'špatný v (něčem)', s: 'I’m bad ___ remembering names.', a: 'at', o: ['in', 'with', 'on'], ph: 'bad at', cz: 'Špatně si pamatuji jména.', why: 'Bad AT something, stejně jako good at.' },
+    { p: 1, k: 'bát se (něčeho)', s: 'Are you afraid ___ spiders?', a: 'of', o: ['from', 'before', 'about'], ph: 'afraid of', cz: 'Bojíš se pavouků?', why: 'Afraid OF something. Pozor na „bát se před“ → before ani from nejde.' },
+    { p: 1, k: 'zajímat se o', s: 'He’s very interested ___ history.', a: 'in', o: ['about', 'for', 'on'], ph: 'interested in', cz: 'Velmi se zajímá o historii.', why: 'Interested IN something. České „o“ svádí k about.' },
+    { p: 1, k: 'odlišný od', s: 'British English is a bit different ___ American English.', a: 'from', o: ['of', 'at', 'with'], ph: 'different from', cz: 'Britská angličtina se trochu liší od americké.', why: 'Different FROM something.' },
+    { p: 1, k: 'pyšný na', s: 'We’re so proud ___ you!', a: 'of', o: ['on', 'at', 'about'], ph: 'proud of', cz: 'Jsme na tebe tak pyšní!', why: 'Proud OF somebody. České „na“ svádí k on.' },
+    { p: 1, k: 'slavný (čím)', s: 'Prague is famous ___ its beer.', a: 'for', o: ['of', 'with', 'by'], ph: 'famous for', cz: 'Praha je slavná svým pivem.', why: 'Famous FOR something.' },
+    { p: 1, k: 'nadšený (do něčeho)', s: 'I’m not very keen ___ horror films.', a: 'on', o: ['of', 'in', 'at'], ph: 'keen on', cz: 'Horory mě moc neberou.', why: 'Keen ON something = mít rád, být nadšený.' },
+    { p: 1, k: 'mít (něčeho) po krk', s: 'I’m fed up ___ this rainy weather.', a: 'with', o: ['from', 'about', 'on'], ph: 'fed up with', cz: 'Tohle deštivé počasí už mám po krk.', why: 'Fed up WITH something.' },
+    { p: 1, k: 'mít dost (něčeho)', s: 'I’m tired ___ waiting.', a: 'of', o: ['with', 'about', 'on'], ph: 'tired of', cz: 'Už mě nebaví čekat.', why: 'Tired OF something = mít něčeho dost.' },
+    { p: 1, k: 'vdaná za / ženatý s', s: 'She’s married ___ a Scottish man.', a: 'to', o: ['with', 'for', 'at'], ph: 'married to', cz: 'Je vdaná za Skota.', why: 'Married TO somebody. Česky „s“ nebo „za“, anglicky TO.' },
+    { p: 1, k: 'laskavý k', s: 'Thank you, you’ve been very kind ___ me.', a: 'to', o: ['with', 'for', 'at'], ph: 'kind to', cz: 'Děkuji, byl/a jste ke mně velmi laskavý/á.', why: 'Kind TO somebody.' },
+    { p: 1, k: 'naštvaný na (někoho)', s: 'Mum was angry ___ me for coming home late.', a: 'with', o: ['on', 'to', 'for'], ph: 'angry with', cz: 'Máma se na mě zlobila, že jsem přišel/přišla pozdě.', why: 'Angry WITH somebody. České „na“ svádí k on.' },
+    { p: 1, k: 'nadšený z, těšit se na', s: 'The kids are so excited ___ the holiday.', a: 'about', o: ['on', 'of', 'at'], ph: 'excited about', cz: 'Děti se na prázdniny strašně těší.', why: 'Excited ABOUT something.' },
+    { p: 1, k: 'blízko (k)', s: 'Our hotel is very close ___ the beach.', a: 'to', o: ['at', 'from', 'by'], ph: 'close to', cz: 'Náš hotel je velmi blízko pláže.', why: 'Close TO something.' },
+
+    // 3 – DVOJICE A CHYTÁKY
+    { p: 2, k: 'mluvit s (někým)', s: 'I need to talk ___ my boss about a pay rise.', a: 'to', o: ['about', 'at', 'for'], ph: 'talk to (somebody)', cz: 'Potřebuji si promluvit s šéfem o zvýšení platu.', why: 'Talk TO somebody ABOUT something.' },
+    { p: 2, k: 'mluvit o (něčem)', s: 'We talked ___ our plans for the summer.', a: 'about', o: ['of', 'on', 'at'], ph: 'talk about (something)', cz: 'Mluvili jsme o plánech na léto.', why: 'Talk ABOUT something.' },
+    { p: 2, k: 'přijet do (města)', s: 'We arrived ___ Rome at midnight.', a: 'in', o: ['to', 'at', 'on'], ph: 'arrive in (město)', cz: 'Do Říma jsme přijeli o půlnoci.', why: 'Arrive IN + město nebo země. Nikdy arrive TO.' },
+    { p: 2, k: 'přijet na (letiště)', s: 'What time did you arrive ___ the airport?', a: 'at', o: ['to', 'in', 'on'], ph: 'arrive at (budova)', cz: 'V kolik jste přijeli na letiště?', why: 'Arrive AT + budova, letiště, nádraží.' },
+    { p: 2, k: 'pracovat jako', s: 'She works ___ a nurse.', a: 'as', o: ['like', 'for', 'in'], ph: 'work as', cz: 'Pracuje jako zdravotní sestra.', why: 'Work AS + povolání. LIKE znamená „podobně jako“.' },
+    { p: 2, k: 'pracovat v (oboru)', s: 'My brother works ___ marketing.', a: 'in', o: ['at', 'on', 'by'], ph: 'work in', cz: 'Můj bratr pracuje v marketingu.', why: 'Work IN + obor. Work AT + firma.' },
+    { p: 2, k: 'dobrý pro (něco)', s: 'Walking is good ___ your health.', a: 'for', o: ['at', 'to', 'with'], ph: 'good for', cz: 'Chůze je dobrá pro zdraví.', why: 'Good FOR = prospěšný. Good AT = šikovný v něčem.' },
+    { p: 2, k: 'omluvit se za', s: 'He apologized ___ being late.', a: 'for', o: ['of', 'about', 'to'], ph: 'apologize for', cz: 'Omluvil se za zpoždění.', why: 'Apologize TO somebody FOR something.' },
+    { p: 2, k: 'hádat se o', s: 'They’re always arguing ___ money.', a: 'about', o: ['for', 'on', 'of'], ph: 'argue about', cz: 'Pořád se hádají o peníze.', why: 'Argue ABOUT something, argue WITH somebody.' },
+    { p: 2, k: 'hádat se s', s: 'I don’t want to argue ___ you.', a: 'with', o: ['to', 'on', 'at'], ph: 'argue with', cz: 'Nechci se s tebou hádat.', why: 'Argue WITH somebody.' },
+    { p: 2, k: 'těšit se na', s: 'I’m looking forward ___ seeing you.', a: 'to', o: ['for', 'on', 'at'], ph: 'look forward to (+ -ing)', cz: 'Těším se, až tě uvidím.', why: 'Look forward TO + -ing: to seeing, ne to see.' },
+    { p: 2, k: 'napsat (někomu)', s: 'I’ll write ___ you when I get home.', a: 'to', o: ['for', 'at', 'on'], ph: 'write to', cz: 'Napíšu ti, až budu doma.', why: 'Write TO somebody.' },
+    { p: 2, k: 'mluvit s (někým)', s: 'Could I speak ___ the manager, please?', a: 'to', o: ['on', 'at', 'for'], ph: 'speak to', cz: 'Mohl/a bych mluvit s vedoucím?', why: 'Speak TO somebody.' },
+    { p: 2, k: 'zamilovat se do', s: 'They fell in love ___ each other in Paris.', a: 'with', o: ['to', 'in', 'into'], ph: 'fall in love with', cz: 'Zamilovali se do sebe v Paříži.', why: 'Fall in love WITH somebody. Česky „do“, anglicky WITH.' },
+    { p: 2, k: 'vymyslet, napadnout', s: 'I can’t think ___ a better idea.', a: 'of', o: ['on', 'to', 'at'], ph: 'think of', cz: 'Nenapadá mě lepší nápad.', why: 'Think OF = napadnout, vymyslet. Think ABOUT = přemýšlet o něčem.' }
+  ];
+
+  const $ = id => document.getElementById(id);
+  let order = [], pos = 0, answers = {}, opts = {};
+
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function show(id) { ['intro', 'quiz', 'result'].forEach(s => $(s).classList.toggle('hidden', s !== id)); window.scrollTo(0, 0); }
+  function startRound(indexes) { order = indexes; pos = 0; show('quiz'); renderQuestion(); }
+
+  function sentenceHtml(q, value, cls) {
+    const gap = `<span class="gap ${cls || ''}">${value || '&nbsp;'}</span>`;
+    const parts = q.s.split('___');
+    return parts[0] + gap + parts[1];
+  }
+
+  function renderQuestion() {
+    const i = order[pos], q = QUESTIONS[i];
+    $('part-label').textContent = `${q.p + 1}. ${PARTS[q.p]}`;
+    $('counter').textContent = `${pos + 1} / ${order.length}`;
+    $('progress').style.width = `${(pos / order.length) * 100}%`;
+    $('hint').textContent = 'Česky: ' + q.k;
+    $('sentence').innerHTML = sentenceHtml(q);
+    $('feedback').className = 'feedback hidden';
+    $('next').classList.add('hidden');
+    const box = $('choices');
+    box.className = 'choices four';
+    box.innerHTML = '';
+    opts[i] = opts[i] || shuffle([q.a].concat(q.o));
+    opts[i].forEach(o => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'choice'; b.dataset.value = o; b.textContent = o;
+      b.addEventListener('click', () => answer(o));
+      box.appendChild(b);
+    });
+  }
+
+  function answer(value) {
+    const i = order[pos], q = QUESTIONS[i], ok = value === q.a;
+    answers[i] = value;
+    document.querySelectorAll('.choice').forEach(b => {
+      b.disabled = true;
+      if (b.dataset.value === q.a) b.classList.add('ok');
+      else if (b.dataset.value === value) b.classList.add('bad');
+    });
+    $('sentence').innerHTML = sentenceHtml(q, q.a, ok ? 'ok' : 'bad');
+    const fb = $('feedback');
+    fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+    fb.innerHTML = `<strong>${ok ? 'Správně!' : 'Správně je ' + q.a.toUpperCase() + '.'}</strong>${q.why}<p class="cz">${q.cz}</p>`;
+    const next = $('next');
+    next.textContent = pos + 1 < order.length ? 'Další věta' : 'Zobrazit výsledek';
+    next.classList.remove('hidden');
+    next.focus();
+  }
+
+  function next() { pos++; if (pos < order.length) renderQuestion(); else renderResult(); }
+
+  function renderResult() {
+    const all = QUESTIONS.map((q, i) => ({ q, i, ok: answers[i] === q.a }));
+    const correct = all.filter(x => x.ok).length;
+    const pct = Math.round((correct / all.length) * 100);
+    $('result-title').textContent = pct >= 90 ? 'Výborně!' : pct >= 70 ? 'Dobrá práce!' : 'Je co zlepšovat';
+    $('score').textContent = `${correct} / ${all.length}`;
+    $('score-text').textContent = pct >= 90
+      ? 'Slovesa a přídavná jména s předložkou máte opravdu zvládnutá.'
+      : pct >= 70
+        ? 'Základ máte. Projděte si spojení níže a zkuste chyby ještě jednou.'
+        : 'Nevadí, tady se chybuje hodně kvůli češtině. Projděte si spojení níže a zkuste to znovu.';
+    $('rows').innerHTML = PARTS.map((name, p) => {
+      const items = all.filter(x => x.q.p === p);
+      const ok = items.filter(x => x.ok).length;
+      return `<div class="row"><div class="row-top"><span>${p + 1}. ${name}</span><span>${ok} / ${items.length}</span></div>
+        <div class="bar"><span style="width:${(ok / items.length) * 100}%"></span></div></div>`;
+    }).join('');
+    const wrong = all.filter(x => !x.ok);
+    $('advice-card').classList.toggle('hidden', wrong.length === 0);
+    $('advice').innerHTML = wrong.map(x => `<li><b>${x.q.ph}</b> – ${x.q.k}</li>`).join('');
+    $('retry-wrong').classList.toggle('hidden', wrong.length === 0);
+    $('review').innerHTML = all.map(x => {
+      const filled = x.q.s.replace('___', `<b>${x.q.a}</b>`);
+      return `<li><span class="mark ${x.ok ? 'ok' : 'bad'}">${x.ok ? '✓' : '✗'}</span>${filled}<br><span class="muted">${x.q.cz}</span></li>`;
+    }).join('');
+    $('progress').style.width = '100%';
+    show('result');
+  }
+
+  $('start').addEventListener('click', () => { answers = {}; startRound(QUESTIONS.map((_, i) => i)); });
+  $('next').addEventListener('click', next);
+  $('restart').addEventListener('click', () => { answers = {}; startRound(QUESTIONS.map((_, i) => i)); });
+  $('retry-wrong').addEventListener('click', () => {
+    startRound(QUESTIONS.map((q, i) => i).filter(i => answers[i] !== QUESTIONS[i].a));
+  });
+</script></body>
+</html>
