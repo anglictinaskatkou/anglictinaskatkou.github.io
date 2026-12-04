@@ -212,6 +212,7 @@
     <div class="rule"></div>
     <p id="set-subtitle"></p>
     <ul class="facts" id="set-facts"></ul>
+    <a class="btn ghost block hidden" id="set-link" href="#" style="margin-bottom:14px"></a>
     <div class="modes">
       <button class="mode" type="button" data-mode="match"><span class="ico">⏱</span><b>Spojování</b><span class="small">Najděte dvojice na čas</span></button>
       <button class="mode" type="button" data-mode="test"><span class="ico">✓</span><b>Test</b><span class="small">Vyberte správnou odpověď</span></button>
@@ -323,6 +324,7 @@
       <button class="btn block" type="button" id="res-retry">Opakovat jen chyby</button>
       <button class="btn ghost block" type="button" id="res-again">Nové kolo</button>
       <button class="btn ghost block" type="button" data-home>Zpět na výběr</button>
+      <a class="btn ghost block hidden" id="res-link" href="#"></a>
     </div>
     <div class="card hidden" id="res-share" style="margin-top:14px">
       <h2>Pochlubte se výsledkem</h2>
@@ -356,6 +358,7 @@
   "id": "dependent-prepositions",
   "title": "Dependent prepositions",
   "subtitle": "Slovesa a přídavná jména, po kterých následuje pevná předložka (depend on, afraid of…).",
+  "link": { "text": "🚀 Next level: vyberte správnou předložku ve větě", "url": "https://anglictinaskatkou.github.io/dependent-next-level/" },
   "items": [
     { "en": "arrive in", "cz": "přijet, přiletět (město, země)" },
     { "en": "arrive at", "cz": "přijet, přiletět (budova)" },
@@ -480,6 +483,11 @@
     if (id !== 'match') stopTimer();
   }
   document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', () => { renderHome(); show('home'); }));
+
+  /* Volitelný odkaz na navazující cvičení: v datech "link": { "text": "...", "url": "..." } */
+  if (SET.link && SET.link.url) {
+    ['set-link', 'res-link'].forEach(id => { const a = $(id); a.href = SET.link.url; a.textContent = SET.link.text; a.classList.remove('hidden'); });
+  }
 
   /* ---------- Úvod ---------- */
   function renderHome() {
