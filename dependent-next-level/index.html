@@ -66,6 +66,7 @@
   .btn:disabled { opacity: .4; cursor: default; }
   .btn.ghost:disabled:hover { background: transparent; color: var(--brand); border-color: var(--brand); }
   .stack { display: grid; gap: 10px; }
+  .back { background: none; border: 0; font: inherit; font-size: 15px; color: var(--brand); font-weight: 700; cursor: pointer; padding: 6px 0; }
   .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
   .nav .btn { min-height: 44px; padding: 8px 12px; font-size: .95rem; }
 
@@ -151,7 +152,8 @@
 
 <!-- OTÁZKA -->
   <section id="quiz" class="hidden">
-    <div class="top"><span class="chip" id="part-label"></span><span id="counter"></span></div>
+    <div class="top"><button class="back" type="button" data-menu>← Zpět na úvod</button><span id="counter"></span></div>
+    <p style="margin:0 0 8px"><span class="chip" id="part-label"></span></p>
     <div class="bar"><span id="progress"></span></div>
     <div class="card">
       <p class="hint" id="hint"></p>
@@ -161,7 +163,7 @@
       <button class="btn block hidden" id="next" type="button">Další věta</button>
     </div>
     <div class="nav">
-      <button class="btn ghost" id="back" type="button">← Zpět</button>
+      <button class="btn ghost" id="back" type="button">← Předchozí</button>
       <button class="btn ghost" id="restart-quiz" type="button">↺ Začít znovu</button>
     </div>
   </section>
@@ -182,6 +184,7 @@
     <div class="stack">
       <button class="btn block" id="retry-wrong" type="button">Zkusit znovu jen chyby</button>
       <button class="btn ghost block" id="restart" type="button">Začít celé znovu</button>
+      <button class="btn ghost block" type="button" data-menu>Zpět na úvod</button>
       <a class="btn ghost block" href="https://anglictinaskatkou.github.io/dependent-prepositions/">Procvičit slovíčka Dependent prepositions</a>
     </div>
     <div class="card" style="margin-top:14px">
@@ -351,6 +354,7 @@
   $('start').addEventListener('click', startAll);
   $('next').addEventListener('click', next);
   $('restart').addEventListener('click', startAll);
+  document.querySelectorAll('[data-menu]').forEach(b => b.addEventListener('click', () => show('intro')));
   $('back').addEventListener('click', () => { if (pos > 0) { pos--; renderQuestion(); } });
   $('restart-quiz').addEventListener('click', () => {
     if (Object.keys(round).length === 0 || confirm('Začít celé cvičení znovu od první věty?')) startAll();

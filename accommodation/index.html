@@ -212,6 +212,7 @@
     <div class="rule"></div>
     <p id="set-subtitle"></p>
     <ul class="facts" id="set-facts"></ul>
+    <a class="btn ghost block hidden" id="set-link" href="#" style="margin-bottom:14px"></a>
     <div class="modes">
       <button class="mode" type="button" data-mode="match"><span class="ico">⏱</span><b>Spojování</b><span class="small">Najděte dvojice na čas</span></button>
       <button class="mode" type="button" data-mode="test"><span class="ico">✓</span><b>Test</b><span class="small">Vyberte správnou odpověď</span></button>
@@ -258,6 +259,7 @@
       <div class="feedback hidden" id="test-feedback"></div>
       <button class="btn block next-btn hidden" type="button" id="test-next">Další</button>
     </div>
+    <button class="btn ghost block hidden" type="button" id="test-prev" style="margin-top:12px">← Předchozí otázka</button>
   </section>
 
   <!-- PSANÍ -->
@@ -323,6 +325,7 @@
       <button class="btn block" type="button" id="res-retry">Opakovat jen chyby</button>
       <button class="btn ghost block" type="button" id="res-again">Nové kolo</button>
       <button class="btn ghost block" type="button" data-home>Zpět na výběr</button>
+      <a class="btn ghost block hidden" id="res-link" href="#"></a>
     </div>
     <div class="card hidden" id="res-share" style="margin-top:14px">
       <h2>Pochlubte se výsledkem</h2>
@@ -463,6 +466,11 @@
   }
   document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', () => { renderHome(); show('home'); }));
 
+  /* Volitelný odkaz na navazující cvičení: v datech "link": { "text": "...", "url": "..." } */
+  if (SET.link && SET.link.url) {
+    ['set-link', 'res-link'].forEach(id => { const a = $(id); a.href = SET.link.url; a.textContent = SET.link.text; a.classList.remove('hidden'); });
+  }
+
   /* ---------- Úvod ---------- */
   function renderHome() {
     $('set-title').textContent = SET.title;
@@ -549,9 +557,9 @@
   }
 
   /* ---------- Test ---------- */
-  let round = [], qPos = 0, wrongIdx = [], roundMode = '';
+  let round = [], qPos = 0, wrongIdx = [], roundMode = '', testState = [];
   function startTest(indexes) {
-    roundMode = 'test'; round = indexes; qPos = 0; wrongIdx = [];
+    roundMode = 'test'; round = indexes; qPos = 0; wrongIdx = []; testState = [];
     show('test');
     renderTest();
   }
@@ -562,40 +570,49 @@
     $('test-progress').style.width = `${(qPos / round.length) * 100}%`;
     $('test-label').textContent = `${pl} → vyberte ${al.toLowerCase()}`;
     $('test-prompt').innerHTML = esc(promptOf(it)) + (dir === 'en-cz' ? sayButton(it.en) : '');
-    // 3 špatné možnosti: jiná odpověď i jiné zadání, aby nebyly dvě správné
-    const ok = accepted(it);
-    const distract = shuffle(ITEMS.filter(o => o !== it && !ok.has(norm(answerOf(o))) && norm(promptOf(o)) !== norm(promptOf(it))))
-      .filter((o, k, arr) => arr.findIndex(x => norm(answerOf(x)) === norm(answerOf(o))) === k).slice(0, 3);
-    const opts = shuffle([it, ...distract]);
+    // Možnosti se pamatují, aby po návratu na předchozí otázku vypadala stejně
+    if (!testState[qPos]) {
+      // 3 špatné možnosti: jiná odpověď i jiné zadání, aby nebyly dvě správné
+      const ok = accepted(it);
+      const distract = shuffle(ITEMS.filter(o => o !== it && !ok.has(norm(answerOf(o))) && norm(promptOf(o)) !== norm(promptOf(it))))
+        .filter((o, k, arr) => arr.findIndex(x => norm(answerOf(x)) === norm(answerOf(o))) === k).slice(0, 3);
+      testState[qPos] = { opts: shuffle([it, ...distract]), chosen: -1 };
+    }
+    const st = testState[qPos];
     $('test-options').innerHTML = '';
-    opts.forEach((o, k) => {
+    st.opts.forEach((o, k) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'option';
       b.dataset.correct = o === it ? '1' : '';
       b.innerHTML = `<span class="key">${KEYS[k]}</span><span>${esc(answerOf(o))}</span>`;
-      b.addEventListener('click', () => answerTest(b, it));
+      b.addEventListener('click', () => answerTest(b, it, k));
       $('test-options').appendChild(b);
     });
     $('test-feedback').className = 'feedback hidden';
     $('test-next').classList.add('hidden');
+    $('test-prev').classList.toggle('hidden', qPos === 0);
+    // Už zodpovězená otázka (návrat zpět): jen ukázat, odpověď nejde změnit
+    if (st.chosen >= 0) answerTest($('test-options').children[st.chosen], it, st.chosen, true);
   }
-  function answerTest(btn, it) {
+  function answerTest(btn, it, k, replay) {
     const ok = btn.dataset.correct === '1';
     document.querySelectorAll('#test-options .option').forEach(b => {
       b.disabled = true;
       if (b.dataset.correct) b.classList.add('ok');
     });
-    if (!ok) { btn.classList.add('bad'); wrongIdx.push(round[qPos]); }
+    if (!ok) btn.classList.add('bad');
+    if (!replay) { testState[qPos].chosen = k; if (!ok) wrongIdx.push(round[qPos]); }
     const fb = $('test-feedback');
     fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
     fb.innerHTML = `<strong>${ok ? 'Správně!' : 'Správně je: ' + esc(answerOf(it))}</strong>${esc(it.en)} = ${esc(it.cz)} ${sayButton(it.en)}`;
-    if (ok && dir === 'cz-en') speak(it.en);
+    if (ok && dir === 'cz-en' && !replay) speak(it.en);
     $('test-next').textContent = qPos + 1 < round.length ? 'Další' : 'Zobrazit výsledek';
     $('test-next').classList.remove('hidden');
     $('test-next').focus();
   }
   $('test-next').addEventListener('click', () => { qPos++; qPos < round.length ? renderTest() : finishRound(); });
+  $('test-prev').addEventListener('click', () => { if (qPos > 0) { qPos--; renderTest(); } });
 
   /* ---------- Psaní ---------- */
   let writeChecked = false;
