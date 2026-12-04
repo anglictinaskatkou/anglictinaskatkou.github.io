@@ -61,8 +61,13 @@
   }
   .btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
   .btn.ghost { background: transparent; color: var(--brand); }
+  .btn.ghost:hover { color: #fff; }
   .btn.block { width: 100%; }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn.ghost:disabled:hover { background: transparent; color: var(--brand); border-color: var(--brand); }
   .stack { display: grid; gap: 10px; }
+  .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .nav .btn { min-height: 44px; padding: 8px 12px; font-size: .95rem; }
 
   /* Úvod */
   .parts { list-style: none; padding: 0; margin: 14px 0 18px; display: grid; gap: 8px; }
@@ -139,7 +144,10 @@
         <li><span class="num">3</span><span><b>Dvojice a chytáky</b> – arrive in × at, work as × in, talk to × about…</span></li>
       </ul>
       <p class="muted">47 vět · asi 12 minut · na konci uvidíte, která spojení si zopakovat</p>
-      <button class="btn block" id="start" type="button">Začít cvičení</button>
+      <div class="stack">
+        <button class="btn block" id="start" type="button">Začít cvičení</button>
+        <a class="btn ghost block" href="https://anglictinaskatkou.github.io/dependent-prepositions/">Nejdřív slovíčka: Dependent prepositions</a>
+      </div>
     </div>
   </section>
 
@@ -153,6 +161,10 @@
       <div class="choices" id="choices"></div>
       <div class="feedback hidden" id="feedback"></div>
       <button class="btn block hidden" id="next" type="button">Další věta</button>
+    </div>
+    <div class="nav">
+      <button class="btn ghost" id="back" type="button">← Zpět</button>
+      <button class="btn ghost" id="restart-quiz" type="button">↺ Začít znovu</button>
     </div>
   </section>
 
@@ -172,6 +184,7 @@
     <div class="stack">
       <button class="btn block" id="retry-wrong" type="button">Zkusit znovu jen chyby</button>
       <button class="btn ghost block" id="restart" type="button">Začít celé znovu</button>
+      <a class="btn ghost block" href="https://anglictinaskatkou.github.io/dependent-prepositions/">Procvičit slovíčka Dependent prepositions</a>
     </div>
     <div class="card" style="margin-top:14px">
       <details>
@@ -180,7 +193,6 @@
       </details>
     </div>
     <div class="card cta">
-      <p style="margin:0 0 14px"><a href="https://anglictinaskatkou.github.io/dependent-prepositions/" style="color:#fff;font-weight:700">← Procvičit slovíčka Dependent prepositions</a></p>
       <h2>Chcete předložky procvičit naživo?</h2>      <p>Na online lekci s Katkou je použijete v rozhovoru, ne jen ve cvičení.</p>
       <a class="btn block" href="https://anglictinaskatkou.cz/online-kurzy/" target="_blank" rel="noopener">Online kurzy angličtiny</a>
     </div>
@@ -209,7 +221,7 @@
     { p: 0, k: 'zaplatit za', s: 'Who’s going to pay ___ the drinks?', a: 'for', o: ['on', 'at', 'to'], ph: 'pay for', cz: 'Kdo zaplatí za pití?', why: 'Pay FOR something. Ale spend money ON something.' },
     { p: 0, k: 'patřit (někomu)', s: 'This umbrella belongs ___ my sister.', a: 'to', o: ['at', 'for', 'with'], ph: 'belong to', cz: 'Tenhle deštník patří mé sestře.', why: 'Belong TO somebody.' },
     { p: 0, k: 'půjčit si od', s: 'Can I borrow a pen ___ you?', a: 'from', o: ['of', 'at', 'by'], ph: 'borrow from', cz: 'Můžu si od tebe půjčit propisku?', why: 'Borrow FROM somebody = půjčit si. Lend TO somebody = půjčit někomu.' },
-    { p: 0, k: 'věřit v', s: 'Do you believe ___ ghosts?', a: 'in', o: ['on', 'at', 'to'], ph: 'believe in', cz: 'Věříš na duchy?', why: 'Believe IN something = věřit v (na) něco.' },
+    { p: 0, k: 'věřit v', s: 'My grandma still believes ___ horoscopes.', a: 'in', o: ['on', 'at', 'to'], ph: 'believe in', cz: 'Moje babička pořád věří horoskopům.', why: 'Believe IN something = věřit v (na) něco.' },
     { p: 0, k: 'smát se (někomu, něčemu)', s: 'Everybody laughed ___ his joke.', a: 'at', o: ['on', 'for', 'to'], ph: 'laugh at', cz: 'Všichni se jeho vtipu smáli.', why: 'Laugh AT somebody / something.' },
     { p: 0, k: 'ucházet se o', s: 'She applied ___ a job in London.', a: 'for', o: ['on', 'at', 'about'], ph: 'apply for', cz: 'Ucházela se o práci v Londýně.', why: 'Apply FOR a job, a visa, a loan.' },
     { p: 0, k: 'připomínat (někoho)', s: 'You remind me ___ my brother.', a: 'of', o: ['on', 'to', 'at'], ph: 'remind of', cz: 'Připomínáš mi mého bratra.', why: 'Remind somebody OF somebody = připomínat podobou.' },
@@ -253,11 +265,12 @@
   ];
 
   const $ = id => document.getElementById(id);
-  let order = [], pos = 0, answers = {}, opts = {};
+  let order = [], pos = 0, answers = {}, opts = {}, round = {};
 
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function show(id) { ['intro', 'quiz', 'result'].forEach(s => $(s).classList.toggle('hidden', s !== id)); window.scrollTo(0, 0); }
-  function startRound(indexes) { order = indexes; pos = 0; show('quiz'); renderQuestion(); }
+  function startRound(indexes) { order = indexes; pos = 0; round = {}; show('quiz'); renderQuestion(); }
+  function startAll() { answers = {}; startRound(QUESTIONS.map((_, i) => i)); }
 
   function sentenceHtml(q, value, cls) {
     const gap = `<span class="gap ${cls || ''}">${value || '&nbsp;'}</span>`;
@@ -284,11 +297,13 @@
       b.addEventListener('click', () => answer(o));
       box.appendChild(b);
     });
+    $('back').disabled = pos === 0;
+    if (round[pos] !== undefined) answer(round[pos]);
   }
 
   function answer(value) {
     const i = order[pos], q = QUESTIONS[i], ok = value === q.a;
-    answers[i] = value;
+    answers[i] = value; round[pos] = value;
     document.querySelectorAll('.choice').forEach(b => {
       b.disabled = true;
       if (b.dataset.value === q.a) b.classList.add('ok');
@@ -335,9 +350,13 @@
     show('result');
   }
 
-  $('start').addEventListener('click', () => { answers = {}; startRound(QUESTIONS.map((_, i) => i)); });
+  $('start').addEventListener('click', startAll);
   $('next').addEventListener('click', next);
-  $('restart').addEventListener('click', () => { answers = {}; startRound(QUESTIONS.map((_, i) => i)); });
+  $('restart').addEventListener('click', startAll);
+  $('back').addEventListener('click', () => { if (pos > 0) { pos--; renderQuestion(); } });
+  $('restart-quiz').addEventListener('click', () => {
+    if (Object.keys(round).length === 0 || confirm('Začít celé cvičení znovu od první věty?')) startAll();
+  });
   $('retry-wrong').addEventListener('click', () => {
     startRound(QUESTIONS.map((q, i) => i).filter(i => answers[i] !== QUESTIONS[i].a));
   });
